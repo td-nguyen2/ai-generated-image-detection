@@ -1,0 +1,94 @@
+{
+  "mode": "reproduce_archived_metrics_and_demo",
+  "input_integrity": "required_inputs_verified",
+  "evidence_exact_hash_count": 248,
+  "historical_content_verified": [
+    "literature_ufd/source/models/clip/bpe_simple_vocab_16e6.txt.gz"
+  ],
+  "optional_historical_unverified": [],
+  "checks": [
+    {
+      "check": "Evidence integrity",
+      "status": "PASS",
+      "detail": "249 verified (including 1 content-only); all required active inputs verified"
+    },
+    {
+      "check": "Locked data splits",
+      "status": "PASS",
+      "detail": "4000 unique images; generator group held out"
+    },
+    {
+      "check": "Week 4 validation",
+      "status": "PASS",
+      "detail": "3 x 600 archived predictions"
+    },
+    {
+      "check": "Week 5 baseline and ProGAN",
+      "status": "PASS",
+      "detail": "Frozen checkpoint hashes; 1,800 + 24,000 predictions"
+    },
+    {
+      "check": "Week 6 source analysis",
+      "status": "PASS",
+      "detail": "6 matched development comparisons"
+    },
+    {
+      "check": "Week 7 robustness",
+      "status": "PASS",
+      "detail": "3 models x 6 conditions x 2 analysis sets"
+    },
+    {
+      "check": "Week 8 improvement",
+      "status": "PASS",
+      "detail": "Crop hypothesis not supported"
+    },
+    {
+      "check": "Week 9 ablation and checkpoint",
+      "status": "PASS",
+      "detail": "Full-image baseline selected on validation"
+    },
+    {
+      "check": "Week 10 final evaluation",
+      "status": "PASS",
+      "detail": "17 x 600 predictions; 3-seed statistics verified"
+    },
+    {
+      "check": "Week 11 data and frozen baselines",
+      "status": "PASS",
+      "detail": "4000 locked images; 6000 development predictions"
+    },
+    {
+      "check": "Week 11 controlled training",
+      "status": "PASS",
+      "detail": "28 records; neither fixed-threshold success criterion set fully met"
+    },
+    {
+      "check": "Week 11 independent evaluation",
+      "status": "PASS",
+      "detail": "6 x 1000 predictions and protocol/checkpoint identities"
+    },
+    {
+      "check": "Live web inference/API",
+      "status": "PASS",
+      "detail": "7 HTTP checks including 2 fresh predictions"
+    }
+  ],
+  "all_executed_checks_passed": true,
+  "full_retraining_performed": false,
+  "full_test_image_inference_performed": false,
+  "live_demo_inference_performed": true,
+  "frozen_checkpoint_sha256": "bcabd6e5e45fce50bad37ce23b21575163e41bab29a6cd170fc8c06c9d645d9a",
+  "improvement_success": false,
+  "remaining_human_deliverables": [
+    "final report and verified bibliography",
+    "slide deck",
+    "video demo",
+    "member-confirmed contribution table",
+    "presentation rehearsal"
+  ],
+  "runtime": {
+    "python": "3.13.16",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3"
+  }
+}

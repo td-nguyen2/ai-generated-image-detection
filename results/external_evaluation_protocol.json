@@ -1,0 +1,72 @@
+{
+  "created_utc": "2026-12-26T15:52:20.847769+00:00",
+  "status": "locked_before_wildfake_inference",
+  "dataset": "WildFake cross_generator subset",
+  "manifest_sha256": "9169c792562ec0b67ad7d08d4db89ae29badb700a9ff540cab1653a8b6aa6fd8",
+  "test_role": "external_test",
+  "test_n": 1000,
+  "n_real": 500,
+  "n_ai": 500,
+  "fixed_threshold_success": false,
+  "fixed_winner": null,
+  "exploratory_calibration_success": false,
+  "exploratory_winner": null,
+  "dinov2_encoder_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "runs": [
+    {
+      "run_id": "baseline_resnet18",
+      "method": "ResNet-18",
+      "checkpoint": "/kaggle/input/datasets/dungnt28/w5-report/models/cnn_resnet18_week4.pt",
+      "checkpoint_sha256": "bcabd6e5e45fce50bad37ce23b21575163e41bab29a6cd170fc8c06c9d645d9a",
+      "condition": "original",
+      "threshold": 0.5,
+      "role": "original_baseline"
+    },
+    {
+      "run_id": "baseline_clip",
+      "method": "CLIP",
+      "checkpoint": "/kaggle/input/datasets/dungnt28/w5-report/models/clip_linear_C10.joblib",
+      "checkpoint_sha256": "c46acd37d703296bb5dfbb513be67cd9125d9a6c7158d65803bd0ff6895e0815",
+      "condition": "original",
+      "threshold": 0.25,
+      "role": "original_baseline"
+    },
+    {
+      "run_id": "baseline_dinov2",
+      "method": "DINOv2",
+      "checkpoint": "/kaggle/input/datasets/dungnt28/w5-report/models/dinov2_linear_C0.1.joblib",
+      "checkpoint_sha256": "cf1189545c6bf14dabe4b78e7d49e056bda5ddd891e7b56c3b53a82205db3bb6",
+      "condition": "original",
+      "threshold": 0.4,
+      "role": "original_baseline"
+    },
+    {
+      "run_id": "multi_source_fixed",
+      "method": "DINOv2",
+      "checkpoint": "/kaggle/working/week11/improvement/models/multi_source_original.joblib",
+      "checkpoint_sha256": "942ca11b15580a2f368e78eb9f4f5e5f3deb7321981046c0d2b9f3f78a5181c8",
+      "condition": "original",
+      "threshold": 0.4,
+      "role": "fixed_threshold_diagnostic"
+    },
+    {
+      "run_id": "dinov2_calibrated_baseline",
+      "method": "DINOv2",
+      "checkpoint": "/kaggle/input/datasets/dungnt28/w5-report/models/dinov2_linear_C0.1.joblib",
+      "checkpoint_sha256": "cf1189545c6bf14dabe4b78e7d49e056bda5ddd891e7b56c3b53a82205db3bb6",
+      "condition": "jpeg90",
+      "threshold": 0.8,
+      "role": "calibration_control"
+    },
+    {
+      "run_id": "multi_source_calibrated",
+      "method": "DINOv2",
+      "checkpoint": "/kaggle/working/week11/improvement/models/multi_source_original.joblib",
+      "checkpoint_sha256": "942ca11b15580a2f368e78eb9f4f5e5f3deb7321981046c0d2b9f3f78a5181c8",
+      "condition": "original",
+      "threshold": 0.5,
+      "role": "exploratory_multi_source"
+    }
+  ],
+  "rule": "Do not modify model, threshold or preprocessing after observing WildFake results."
+}

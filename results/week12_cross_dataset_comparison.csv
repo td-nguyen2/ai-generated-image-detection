@@ -1,0 +1,4 @@
+method,CommunityForensics (test),Tiny-GenImage (dev),WildFake (test)
+ResNet-18,0.9983333333333333,0.501,0.499
+CLIP,0.995,0.502,0.504
+DINOv2,0.9866666666666667,0.505,0.499

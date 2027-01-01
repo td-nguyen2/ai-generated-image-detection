@@ -1,0 +1,116 @@
+{
+  "status": "locked before final model evaluation",
+  "dataset": {
+    "manifest": "/kaggle/working/community_forensics_v1/manifest_v2_224.csv",
+    "manifest_sha256": "a37b155d8a005e43af731665d5bc6c32e065985476b1da03197cd28be7ae706e",
+    "train": "1400 real + 1400 AI",
+    "validation": "300 real + 300 AI",
+    "test": "300 real + 300 AI"
+  },
+  "selection": {
+    "split": "validation",
+    "test_used_for_model_or_threshold_selection": false,
+    "classifier_candidates_C": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "threshold_candidates": [
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8
+    ],
+    "threshold_selection": "highest validation macro-F1; tie: higher AI recall, then closest to 0.5, then lower threshold",
+    "cnn_checkpoint_selection": "Lowest validation loss across 3 training epochs; selected epoch 1.",
+    "clip_dinov2_C_selection": "Highest validation macro-F1 at threshold 0.5; tie: higher AI recall, prefer C=1, then smaller C."
+  },
+  "final_evaluation": {
+    "positive_class": "AI (label 1)",
+    "prediction_rule": "score_ai >= selected threshold",
+    "metrics": [
+      "accuracy",
+      "macro-F1",
+      "AI precision",
+      "AI recall",
+      "AI F1",
+      "confusion matrix"
+    ],
+    "additional_analysis": [
+      "results by generator and architecture where sample size allows",
+      "results by original image resolution",
+      "JPEG compression and resizing robustness tests"
+    ],
+    "rule": "Do not alter checkpoints or thresholds after viewing test performance."
+  },
+  "models": {
+    "ResNet-18": {
+      "configuration": "ImageNet weights; fine-tuned; epoch 1",
+      "checkpoint": "/kaggle/working/community_forensics_v1/week5_tuning/week4_reference/cnn_resnet18_v1.pt",
+      "checkpoint_sha256": "bcabd6e5e45fce50bad37ce23b21575163e41bab29a6cd170fc8c06c9d645d9a",
+      "threshold": 0.5,
+      "validation_macro_f1": 1.0,
+      "validation_fp": 0,
+      "validation_fn": 0,
+      "training_config": "cnn_training_config.json"
+    },
+    "CLIP": {
+      "configuration": "openai/clip-vit-base-patch32; frozen encoder; L2 features; Logistic Regression C=10.0",
+      "checkpoint": "/kaggle/working/community_forensics_v1/week5_tuning/clip_linear_C10.joblib",
+      "checkpoint_sha256": "c46acd37d703296bb5dfbb513be67cd9125d9a6c7158d65803bd0ff6895e0815",
+      "threshold": 0.25,
+      "validation_macro_f1": 0.9933333333333333,
+      "validation_fp": 2,
+      "validation_fn": 2,
+      "training_config": {
+        "encoder_id": "openai/clip-vit-base-patch32",
+        "encoder_frozen": true,
+        "feature_dim": 512,
+        "feature_normalization": "L2",
+        "classifier": "LogisticRegression",
+        "C": 10.0,
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "class_weight": null,
+        "random_state": 42
+      }
+    },
+    "DINOv2": {
+      "configuration": "facebookresearch/dinov2:dinov2_vits14; frozen encoder; L2 features; Logistic Regression C=0.1",
+      "checkpoint": "/kaggle/working/community_forensics_v1/week5_tuning/dinov2_linear_C0.1.joblib",
+      "checkpoint_sha256": "cf1189545c6bf14dabe4b78e7d49e056bda5ddd891e7b56c3b53a82205db3bb6",
+      "threshold": 0.4,
+      "validation_macro_f1": 0.9933333333333333,
+      "validation_fp": 2,
+      "validation_fn": 2,
+      "training_config": {
+        "encoder_id": "facebookresearch/dinov2:dinov2_vits14",
+        "encoder_frozen": true,
+        "feature_dim": 384,
+        "feature_normalization": "L2",
+        "classifier": "LogisticRegression",
+        "C": 0.1,
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "class_weight": null,
+        "random_state": 42
+      }
+    }
+  },
+  "known_limitations": [
+    "Original resolution is strongly associated with the label.",
+    "The held-out generator test split alone does not isolate generalization from resolution and source differences.",
+    "ResNet-18 was fine-tuned; CLIP and DINOv2 encoders were frozen."
+  ],
+  "cnn_version_note": "The CNN checkpoint and prediction CSV currently in the project root differ from the archived week-4 files. The archived, SHA-verified pair is the locked CNN baseline.",
+  "revision_note": "v2 records the verified CNN training configuration and separates CNN checkpoint selection from linear-classifier hyperparameter selection. Model weights and thresholds are unchanged from locked_v1."
+}

@@ -1,0 +1,127 @@
+{
+  "project": "AI-Generated Image Detection: Generalization and Robustness Analysis",
+  "dataset": {
+    "name": "CommunityForensics-Small",
+    "manifest_sha256": "a37b155d8a005e43af731665d5bc6c32e065985476b1da03197cd28be7ae706e",
+    "train_samples": 2800,
+    "validation_samples": 600,
+    "test_samples": 600,
+    "test_generator_group": [
+      "Daniil-plotnikov"
+    ],
+    "test_generator_count": 17,
+    "label_mapping": {
+      "real": 0,
+      "ai_generated": 1
+    }
+  },
+  "reproducibility": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "same_data_splits": true,
+    "same_training_budget": true,
+    "thresholds_fixed_across_seeds": true,
+    "checkpoint_selection": "Lowest validation loss; earliest epoch in case of a tie",
+    "test_used_for_selection": false
+  },
+  "resnet18": {
+    "architecture": "ResNet-18",
+    "pretrained_weights": "IMAGENET1K_V1",
+    "fine_tune": "all_layers",
+    "epochs": 3,
+    "batch_size": 32,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "loss": "CrossEntropyLoss",
+    "threshold": 0.5
+  },
+  "clip": {
+    "encoder": "openai/clip-vit-base-patch32",
+    "encoder_frozen": true,
+    "feature_dim": 512,
+    "feature_normalization": "L2",
+    "classifier": "LogisticRegression",
+    "C": 10.0,
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "threshold": 0.25
+  },
+  "dinov2": {
+    "encoder": "facebookresearch/dinov2:dinov2_vits14",
+    "encoder_frozen": true,
+    "feature_dim": 384,
+    "feature_normalization": "L2",
+    "classifier": "LogisticRegression",
+    "C": 0.1,
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "threshold": 0.4
+  },
+  "proposed_method": {
+    "architecture": "ResNet-18",
+    "training": "Mixed full-image and center-crop training",
+    "crop_probability": 0.5,
+    "crop_size": [
+      224,
+      224
+    ],
+    "crop_assignment": "Random assignment balanced by class in each epoch",
+    "epochs": 3,
+    "inference": "full_image",
+    "threshold": 0.5
+  },
+  "final_metrics": [
+    "accuracy",
+    "macro_precision",
+    "macro_recall",
+    "macro_f1",
+    "ai_precision",
+    "ai_recall",
+    "ai_f1",
+    "roc_auc",
+    "average_precision",
+    "confusion_matrix"
+  ],
+  "stability_analysis": {
+    "number_of_runs": 3,
+    "aggregate": [
+      "mean",
+      "sample_standard_deviation",
+      "minimum",
+      "maximum"
+    ],
+    "classifier_note": "LBFGS may produce identical or nearly identical results across seeds."
+  },
+  "resource_benchmark": {
+    "device": "cuda:0",
+    "gpu": "Tesla T4",
+    "gpus_used": 1,
+    "batch_size": 32,
+    "warmup_batches": 3,
+    "timed_repetitions": 3,
+    "measurements": [
+      "inference_time_seconds",
+      "milliseconds_per_image",
+      "images_per_second",
+      "peak_vram_mib",
+      "model_parameters",
+      "checkpoint_size_mib"
+    ]
+  },
+  "evaluation_rules": {
+    "change_checkpoint_after_test": false,
+    "change_threshold_after_test": false,
+    "change_hyperparameters_after_test": false,
+    "select_model_using_test": false
+  },
+  "known_limitations": [
+    "Final test contains one held-out generator group.",
+    "Original image resolution is associated with class labels.",
+    "Validation performance does not establish generalization.",
+    "Previous ProGAN evaluation is an external benchmark, not an untouched final test."
+  ]
+}

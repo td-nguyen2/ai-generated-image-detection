@@ -1,0 +1,44 @@
+{
+  "checkpoint_sha256": "bcabd6e5e45fce50bad37ce23b21575163e41bab29a6cd170fc8c06c9d645d9a",
+  "threshold": 0.5,
+  "checks": [
+    {
+      "case": "ui_served",
+      "status": 200
+    },
+    {
+      "case": "health",
+      "status": 200
+    },
+    {
+      "case": "sample_upload",
+      "filename": "anh_that.png",
+      "status": 200,
+      "score_ai": 4.7468867705902085e-05,
+      "expected_score": 4.746895865537226e-05,
+      "difference": 9.094947017729282e-11,
+      "label": "real"
+    },
+    {
+      "case": "sample_upload",
+      "filename": "anh_ai_deepfloyd.png",
+      "status": 200,
+      "score_ai": 0.9999850988388062,
+      "expected_score": 0.9999850988388062,
+      "difference": 0.0,
+      "label": "ai_generated"
+    },
+    {
+      "case": "missing_upload",
+      "status": 400
+    },
+    {
+      "case": "invalid_file",
+      "status": 400
+    },
+    {
+      "case": "oversize_upload",
+      "status": 413
+    }
+  ]
+}
