@@ -22,8 +22,7 @@ These are recorded accuracy values on different cohorts. The internal test has a
 
 | Path | Purpose |
 | --- | --- |
-| notebooks/AI_Image_Detection_Full_12_Weeks.ipynb | Final notebook with archived research cells and 16 active verification steps |
-| notebooks/AI_Image_Detection_Final.ipynb | Lightweight verification-only entry point |
+| notebooks/ai-image-detection-final-ver.ipynb | Final notebook with archived research cells and 16 active verification steps |
 | scripts/ | Standalone verification, manifest-building and evaluation source |
 | web/ | Local upload, model inference, health and prediction APIs |
 | results/ | Verified aggregate tables, evaluation protocols, cross-dataset plot and logs |
