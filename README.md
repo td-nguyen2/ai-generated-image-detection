@@ -2,6 +2,8 @@
 
 USTH — ICT Group Project | Weeks 1–12
 
+https://www.kaggle.com/code/dungnt28/ai-image-detection-final-ver
+
 The project compares three binary image detectors (real photograph vs fully AI-generated image): fine-tuned ResNet-18, frozen CLIP ViT-B/32 with logistic regression, and frozen DINOv2 ViT-S/14 with logistic regression. It studies generator holdout, preprocessing sensitivity, controlled training interventions and cross-dataset generalization. A local web demo uses the frozen ResNet-18 checkpoint.
 
 ## Key findings
