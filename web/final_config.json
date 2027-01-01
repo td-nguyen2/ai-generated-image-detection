@@ -1,0 +1,74 @@
+{
+  "architecture": "resnet18",
+  "checkpoint_arm": "locked_baseline",
+  "checkpoint_file": "final_model.pt",
+  "checkpoint_sha256": "bcabd6e5e45fce50bad37ce23b21575163e41bab29a6cd170fc8c06c9d645d9a",
+  "threshold": 0.5,
+  "decision_rule": "AI if softmax(class_index=1) >= threshold",
+  "labels": {
+    "real": 0,
+    "ai_generated": 1
+  },
+  "preprocessing": {
+    "exif_transpose": true,
+    "color_mode": "RGB",
+    "view": "full",
+    "resize": [
+      224,
+      224
+    ],
+    "interpolation": "Pillow LANCZOS",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "selection": {
+    "split": "validation",
+    "n_images": 600,
+    "manifest_sha256": "a37b155d8a005e43af731665d5bc6c32e065985476b1da03197cd28be7ae706e",
+    "candidates": [
+      "locked_baseline",
+      "control_full",
+      "crop_train_v1"
+    ],
+    "threshold_grid": [
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8
+    ],
+    "ranking": [
+      "highest macro-F1",
+      "fewest false positives",
+      "closest threshold to 0.50",
+      "prefer locked_baseline, then control_full, then crop_train_v1",
+      "lower threshold if still tied"
+    ],
+    "dev_use": "ablation informed the choice of full-image inference; dev scores were not used to rank checkpoints or thresholds"
+  },
+  "validation_metrics": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "tn": 300,
+    "fp": 0,
+    "fn": 0,
+    "tp": 300
+  },
+  "final_test_used": false
+}

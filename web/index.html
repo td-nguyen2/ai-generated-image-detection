@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phát hiện ảnh do AI tạo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f7;color:#15283b;font:16px/1.55 system-ui,sans-serif} main{max-width:760px;margin:4rem auto;padding:0 1.25rem} section{background:white;border:1px solid #cdd8e3;border-radius:14px;padding:1.5rem} h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;margin:0 0 .5rem} button{background:#173b65;color:#fff;border:0;border-radius:8px;padding:.65rem 1rem;font:inherit;cursor:pointer} button:disabled{opacity:.5;cursor:wait} input{display:block;max-width:100%;margin:.4rem 0 1rem;font:inherit} #preview{display:block;max-width:100%;max-height:290px;margin-bottom:1rem;border-radius:8px} #preview[hidden],#result[hidden]{display:none} .muted{color:#445a70} #status{min-height:1.55em} #result{background:#e8f2fa;padding:1rem;border-radius:8px} #label{font-weight:700}
+</style>
+<main>
+<h1>Phát hiện ảnh do AI tạo</h1>
+<p class="muted">ResNet-18 cơ sở · Ngưỡng 0,50</p>
+<section>
+<form id="upload"><label for="image">Chọn một ảnh PNG, JPEG hoặc WebP (tối đa 10 MiB)</label>
+<input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp" required>
+<img id="preview" alt="Ảnh được chọn" hidden>
+<button type="submit">Phân tích ảnh</button></form>
+<p id="status" role="status"></p>
+<div id="result" hidden aria-live="polite"><div id="label"></div><div id="details"></div></div>
+<p class="muted">Điểm AI là đầu ra của mô hình, không xác nhận nguồn gốc của ảnh.</p>
+</section>
+</main>
+<script>
+const form=document.getElementById("upload"), input=document.getElementById("image");
+const button=form.querySelector("button"), statusEl=document.getElementById("status");
+const preview=document.getElementById("preview"), result=document.getElementById("result");
+let url;
+input.addEventListener("change",()=>{
+  if(url)URL.revokeObjectURL(url);
+  result.hidden=true; statusEl.textContent="";
+  preview.hidden=!input.files.length;
+  if(input.files.length){url=URL.createObjectURL(input.files[0]);preview.src=url;}
+  else{preview.removeAttribute("src");}
+});
+form.addEventListener("submit",async(e)=>{
+  e.preventDefault();result.hidden=true;
+  if(!input.files.length)return;
+  if(input.files[0].size>10*1024**2){statusEl.textContent="Tệp vượt giới hạn 10 MiB.";return;}
+  const data=new FormData(form);
+  button.disabled=true;input.disabled=true;statusEl.textContent="Đang phân tích…";
+  try{
+    const response=await fetch("/api/v1/predict",{method:"POST",body:data});
+    const output=await response.json();
+    if(!response.ok)throw Error(output.error||"Yêu cầu thất bại");
+    document.getElementById("label").textContent=output.label==="ai_generated"?"Dự đoán: Ảnh do AI tạo":"Dự đoán: Ảnh thật";
+    document.getElementById("details").textContent="Điểm AI: "+output.score_ai.toFixed(4)+" · Ngưỡng: "+output.threshold.toFixed(2)+" · "+output.inference_ms.toFixed(1)+" ms";
+    result.hidden=false;statusEl.textContent="Đã phân tích ảnh.";
+  }catch(error){statusEl.textContent="Lỗi: "+error.message;}
+  finally{button.disabled=false;input.disabled=false;}
+});
+</script>
